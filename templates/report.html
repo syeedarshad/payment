@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Activity Report</title>
+    <style>
+        body { font-family: Arial; margin: 40px; background: #f8f9fa; }
+        table { border-collapse: collapse; width: 90%; margin-bottom: 30px; background: white; }
+        th, td { padding: 12px; border: 1px solid #ccc; text-align: left; }
+        th { background-color: #343a40; color: white; }
+        tr:hover { background-color: #f1f1f1; }
+        h1 { color: #2c3e50; }
+    </style>
+</head>
+<body>
+
+<h1>📊 Order Activity Report</h1>
+
+<h2>Summary</h2>
+<table>
+    <tr>
+        <th>Date</th>
+        <th>Total Changes</th>
+    </tr>
+    {% for row in daily_report %}
+    <tr>
+        <td>{{ row.log_date }}</td>
+        <td>{{ row.total_changes }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>Detailed Logs</h2>
+<table>
+    <tr>
+        <th>Log ID</th>
+        <th>Order ID</th>
+        <th>Action</th>
+        <th>Old Status</th>
+        <th>New Status</th>
+        <th>Action Time</th>
+    </tr>
+
+    {% for log in detailed_logs %}
+    <tr>
+        <td>{{ log.log_id }}</td>
+        <td>{{ log.order_id }}</td>
+        <td>{{ log.action }}</td>
+        <td>{{ log.old_status if log.old_status else '-' }}</td>
+        <td>{{ log.new_status }}</td>
+        <td>{{ log.changed_at }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>  
